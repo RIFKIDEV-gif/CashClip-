@@ -13,7 +13,7 @@ const firebaseConfig = {
   measurementId: "G-GH485Y5LWH"
 };
 
-const ADMIN_UID = "VtyFpqmG9YYo7CdnafnbiqTibLi2";
+const ADMIN_UID = "TeUYLBAxyfRUB3rclmJOUcZnTPa2";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
