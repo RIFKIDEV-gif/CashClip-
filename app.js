@@ -207,9 +207,24 @@ window.klaimCheckin = async () => {
   }
 };
 
+// MUAT IKLAN MULTITAG MONETAG (ZONA 317259)
+function muatIklanBaru() {
+  const wadah = document.getElementById('slotIklan');
+  if (!wadah) return;
+  wadah.innerHTML = '';
+
+  const scriptIklan = document.createElement('script');
+  scriptIklan.src = 'https://quge5.com/88/tag.min.js';
+  scriptIklan.setAttribute('data-zone', '317259');
+  scriptIklan.async = true;
+  scriptIklan.setAttribute('data-cfasync', 'false');
+  wadah.appendChild(scriptIklan);
+}
+
 window.mulaiNonton = () => {
   if (sedangNonton || !currentUser) return;
   sedangNonton = true;
+  muatIklanBaru();
 
   const totalDurasi = Math.floor(Math.random() * 31) + 30;
   let sisaWaktu = totalDurasi;
@@ -316,4 +331,5 @@ if (document.readyState === 'loading') {
   window.addEventListener('DOMContentLoaded', tutupSplash);
 } else {
   tutupSplash();
-}
+      }
+      
