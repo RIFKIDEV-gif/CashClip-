@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Admin Panel — CashClip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .stat-box { background: var(--bg-card); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 14px; }
+    .stat-box span { font-size: 11px; color: var(--text-muted); display: block; margin-bottom: 4px; }
+    .stat-box strong { font-size: 18px; font-weight: 800; color: var(--text-main); }
+    .stat-box.pending strong { color: var(--amber); }
+    .stat-box.done strong { color: var(--emerald-light); }
+
+    .filter-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 14px; background: var(--bg-base); padding: 4px; border-radius: 12px; border: 1px solid var(--border-subtle); }
+    .filter-tabs button { padding: 9px 6px; border: none; background: transparent; color: var(--text-muted); font-size: 12px; font-weight: 700; border-radius: 9px; cursor: pointer; }
+    .filter-tabs button.active { background: var(--bg-elevated); color: var(--text-main); }
+
+    .wd-card { background: var(--bg-base); border: 1px solid var(--border-subtle); border-radius: 15px; padding: 14px; margin-bottom: 10px; }
+    .wd-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+    .wd-nominal { font-size: 16px; font-weight: 800; color: var(--text-main); }
+    .wd-info { font-size: 12px; color: var(--text-muted); line-height: 1.6; margin-bottom: 12px; }
+    .wd-info strong { color: var(--text-main); }
+    .wd-actions { display: grid; grid-template-columns: 1fr 1.4fr; gap: 8px; }
+    .btn-copy { background: var(--bg-elevated); color: var(--text-main); border: 1px solid var(--border-subtle); padding: 10px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer; }
+    .btn-acc { background: linear-gradient(135deg, var(--emerald), var(--emerald-dark)); color: #041f15; border: none; padding: 10px; border-radius: 10px; font-size: 12px; font-weight: 800; cursor: pointer; }
+    .empty-state { text-align: center; padding: 28px 12px; font-size: 13px; color: var(--text-muted); }
+  </style>
+</head>
+<body>
+
+  <div id="toastContainer"></div>
+
+  <!-- LOGIN KHUSUS ADMIN -->
+  <div id="adminAuthSection" class="auth-wrapper">
+    <div class="brand-logo">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#041f15" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+      </svg>
+    </div>
+    <h1>Admin CashClip</h1>
+    <p>Masuk pakai akun admin buat kelola pencairan saldo user.</p>
+
+    <div class="card">
+      <div class="input-group">
+        <label>Email Admin</label>
+        <input type="email" id="adminEmail" placeholder="admin@email.com">
+      </div>
+      <div class="input-group">
+        <label>Kata Sandi</label>
+        <input type="password" id="adminPass" placeholder="Masukkan kata sandi">
+      </div>
+      <button class="btn btn-primary" id="btnAdminLogin" onclick="loginAdmin()">Masuk ke Panel Admin</button>
+    </div>
+  </div>
+
+  <!-- DASHBOARD ADMIN -->
+  <div id="adminAppSection" class="hidden">
+    <div class="topbar">
+      <div class="user-profile">
+        <div class="avatar">A</div>
+        <div class="user-meta">
+          <h3>Panel Admin</h3>
+          <span id="adminEmailLabel">admin</span>
+        </div>
+      </div>
+      <button class="btn-logout" onclick="logoutAdmin()">Keluar</button>
+    </div>
+
+    <!-- RINGKASAN TOTAL -->
+    <div class="stats-grid">
+      <div class="stat-box pending">
+        <span>Perlu Ditransfer</span>
+        <strong id="statPending">Rp 0</strong>
+      </div>
+      <div class="stat-box done">
+        <span>Total Cair</span>
+        <strong id="statDone">Rp 0</strong>
+      </div>
+    </div>
+
+    <!-- DAFTAR PENGAJUAN -->
+    <div class="card">
+      <div class="section-title">
+        <h4>Daftar Penarikan Saldo</h4>
+        <span class="pill-badge amber" id="countBadge">0 Antrean</span>
+      </div>
+
+      <div class="filter-tabs">
+        <button id="tabDiproses" class="active" onclick="setFilter('Diproses')">Diproses</button>
+        <button id="tabBerhasil" onclick="setFilter('Berhasil')">Berhasil</button>
+        <button id="tabSemua" onclick="setFilter('Semua')">Semua</button>
+      </div>
+
+      <div id="withdrawalList">
+        <div class="empty-state">Memuat data pengajuan...</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
