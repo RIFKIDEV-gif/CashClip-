@@ -13,8 +13,7 @@ const firebaseConfig = {
   measurementId: "G-GH485Y5LWH"
 };
 
-// GANTI DENGAN UID AKUN ADMIN KAMU DARI MENU AUTHENTICATION FIREBASE
-const ADMIN_UID = "ISI_UID_ADMIN_KAMU";
+const ADMIN_UID = "VtyFpqmG9YYo7CdnafnbiqTibLi2";
 
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
@@ -201,3 +200,4 @@ window.tandaiBerhasil = async (uid, pushId) => {
     showToast('Gagal ubah status: ' + err.message, 'error');
   }
 };
+                                       
